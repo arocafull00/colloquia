@@ -133,13 +133,25 @@ def needs_cuda():
     return WIN and os.path.exists(nvcuda) and not cuda_ready() and gpu_wanted()
 
 
+def _windows_wheel(info):
+    # La última versión de un paquete de NVIDIA no siempre publica rueda para Windows
+    # (nvidia-cublas-cu12 12.9.3.13 no la tiene): se usa la más reciente que sí la tenga.
+    def key(version):
+        return tuple(int(n) for n in re.findall(r"\d+", version))
+
+    for version in sorted(info["releases"], key=key, reverse=True):
+        for f in info["releases"][version]:
+            if f["filename"].endswith("win_amd64.whl") and not f.get("yanked"):
+                return f["url"]
+    raise RuntimeError(f"No hay paquete para Windows de {info['info']['name']}")
+
+
 def ensure_cuda(status):
     tmp = CUDA_DIR + ".partial"
     os.makedirs(tmp, exist_ok=True)
     for i, name in enumerate(CUDA_PACKAGES, 1):
         with _open(f"https://pypi.org/pypi/{name}/json") as r:
-            files = json.load(r)["urls"]
-        url = next(f["url"] for f in files if f["filename"].endswith("win_amd64.whl"))
+            url = _windows_wheel(json.load(r))
         wheel = os.path.join(tmp, name + ".whl")
         _download(url, wheel, lambda p: status(f"Descargando soporte de GPU NVIDIA ({i}/{len(CUDA_PACKAGES)})…", p))
         with zipfile.ZipFile(wheel) as z:
