@@ -1,0 +1,8 @@
+faster-whisper
+sherpa-onnx
+sounddevice
+numpy
+psutil
+lameenc
+av<19
+truststore

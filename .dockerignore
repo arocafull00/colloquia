@@ -1,0 +1,11 @@
+*
+!config.py
+!models.py
+!platform_utils.py
+!pipeline.py
+!recorder.py
+!literal.py
+!sherpa_asr.py
+!whisper_cpp.py
+!servidor/
+servidor/__pycache__
