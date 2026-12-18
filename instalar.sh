@@ -94,7 +94,7 @@ desktop.parent.mkdir(parents=True, exist_ok=True)
 icon = str(root / "packaging/colloquia.png").replace('\\', '\\\\')
 desktop.write_text(
     "[Desktop Entry]\nType=Application\nName=Colloquia\n"
-    "Comment=Grabación y transcripción local de sesiones\n"
+    "Comment=Grabación y transcripción local de reuniones\n"
     f"Exec={desktop_exec(launcher)}\nIcon={icon}\n"
     "Terminal=false\nCategories=AudioVideo;Audio;Recorder;\n",
     encoding="utf-8",

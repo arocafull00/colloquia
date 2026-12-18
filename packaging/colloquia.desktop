@@ -1,7 +1,7 @@
 [Desktop Entry]
 Type=Application
 Name=Colloquia
-Comment=Grabación y transcripción local de sesiones
+Comment=Grabación y transcripción local de reuniones
 Exec=Colloquia
 Icon=colloquia
 Terminal=false

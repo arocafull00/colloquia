@@ -73,7 +73,7 @@ Deben estar `Colloquia-Windows-Setup.exe`, el `-windows-setup.exe` versionado, e
 
 Genera las notas en español a partir de los commits desde la etiqueta anterior (`git log --pretty=format:"- %s" vANTERIOR..vX.Y.Z`; en la primera release, todo el historial):
 
-- Redáctalas para psicólogos, no para programadores: qué cambia para ellos, en frases cortas. Omite los cambios internos (CI, refactorizaciones), salvo que no haya otros.
+- Redáctalas para profesionales que graban reuniones con clientes, no para programadores: qué cambia para ellos, en frases cortas. Omite los cambios internos (CI, refactorizaciones), salvo que no haya otros.
 - Termina siempre con este bloque:
 
 ```markdown

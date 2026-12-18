@@ -1,0 +1,984 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+  </head>
+  <body>
+    <template>
+      <style>
+        #toma {
+          position: absolute;
+          inset: 0;
+          overflow: hidden;
+          font-family: Inter, sans-serif;
+          color: #26212c;
+        }
+        #stage {
+          position: absolute;
+          inset: 0;
+          overflow: hidden;
+        }
+        #world {
+          position: absolute;
+          left: 0;
+          top: 0;
+          width: 1920px;
+          height: 1080px;
+          transform-origin: 0 0;
+        }
+        #win {
+          position: absolute;
+          left: 120px;
+          top: 70px;
+          width: 1680px;
+          height: 940px;
+          border-radius: 28px;
+          background: #f4f1ec;
+          border: 1px solid rgba(38, 33, 44, 0.08);
+          box-shadow: 0 24px 60px rgba(38, 33, 44, 0.14);
+          overflow: hidden;
+        }
+        #side {
+          position: absolute;
+          left: 0;
+          top: 0;
+          bottom: 0;
+          width: 330px;
+          padding: 36px 20px 22px;
+        }
+        #brand {
+          display: block;
+          width: 232px;
+          height: 62px;
+          margin: 0 0 34px 6px;
+          fill: #493c55;
+        }
+        .nav {
+          display: flex;
+          align-items: center;
+          gap: 18px;
+          height: 62px;
+          padding: 0 16px;
+          border-radius: 14px;
+          font-size: 28px;
+          font-weight: 500;
+        }
+        .nav.on {
+          background: #e7dfe8;
+        }
+        .icon {
+          width: 30px;
+          height: 30px;
+          fill: none;
+          stroke: currentColor;
+          stroke-width: 1.7;
+          stroke-linecap: round;
+          stroke-linejoin: round;
+        }
+        #foot {
+          position: absolute;
+          left: 20px;
+          right: 20px;
+          bottom: 22px;
+          height: 104px;
+          border: 2px solid #e4dee5;
+          border-radius: 20px;
+          background: #faf8f5;
+        }
+        .status {
+          position: absolute;
+          inset: 0;
+          display: flex;
+          align-items: center;
+          gap: 16px;
+          padding: 0 22px;
+          font-size: 26px;
+          font-weight: 600;
+        }
+        .status i {
+          flex: none;
+          width: 16px;
+          height: 16px;
+          border-radius: 50%;
+        }
+        #main {
+          position: absolute;
+          left: 330px;
+          top: 14px;
+          right: 14px;
+          bottom: 14px;
+          border: 2px solid #e4dee5;
+          border-radius: 30px;
+          background: #faf8f5;
+          overflow: hidden;
+        }
+        .view {
+          position: absolute;
+          inset: 0;
+        }
+        .h1 {
+          position: absolute;
+          left: 90px;
+          top: 60px;
+          font-size: 56px;
+          font-weight: 700;
+          letter-spacing: -0.02em;
+          line-height: 68px;
+        }
+        .lead {
+          position: absolute;
+          left: 90px;
+          top: 146px;
+          font-size: 28px;
+          color: #6d6475;
+        }
+        .ctitle {
+          position: absolute;
+          left: 92px;
+          font-size: 24px;
+          font-weight: 600;
+          letter-spacing: 0.06em;
+          text-transform: uppercase;
+          color: #6d6475;
+        }
+
+        #hm-hero {
+          position: absolute;
+          left: 90px;
+          top: 160px;
+          width: 1156px;
+          height: 386px;
+          border-radius: 26px;
+          background: #493c55;
+          color: #ffffff;
+        }
+        #hm-hero h2 {
+          position: absolute;
+          left: 56px;
+          top: 48px;
+          font-size: 46px;
+          font-weight: 600;
+          letter-spacing: -0.02em;
+          line-height: 56px;
+        }
+        #hm-hero h2 i {
+          font-style: normal;
+          font-weight: 400;
+        }
+        #hm-hero p {
+          position: absolute;
+          left: 56px;
+          top: 122px;
+          width: 900px;
+          color: #d6cddd;
+          font-size: 26px;
+          line-height: 40px;
+        }
+        #hm-field {
+          position: absolute;
+          left: 56px;
+          top: 256px;
+          width: 800px;
+          height: 78px;
+          padding-left: 28px;
+          border: 2px solid rgba(255, 255, 255, 0.2);
+          border-radius: 16px;
+          background: rgba(255, 255, 255, 0.08);
+          color: #d6cddd;
+          font-size: 26px;
+          line-height: 74px;
+        }
+        #hm-rec {
+          position: absolute;
+          left: 876px;
+          top: 256px;
+          width: 224px;
+          height: 78px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 16px;
+          border-radius: 16px;
+          background: #f4f1ec;
+          color: #26212c;
+          font-size: 29px;
+          font-weight: 600;
+        }
+        #hm-rec i {
+          width: 18px;
+          height: 18px;
+          border-radius: 50%;
+          background: #e5484d;
+        }
+        #hm-ctitle {
+          top: 596px;
+        }
+        #hm-card {
+          position: absolute;
+          left: 90px;
+          top: 642px;
+          width: 1156px;
+          border: 2px solid #e4dee5;
+          border-radius: 22px;
+          background: #ffffff;
+        }
+        .hm-row {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          height: 94px;
+          padding: 0 32px;
+        }
+        .hm-row + .hm-row {
+          border-top: 2px solid #e4dee5;
+        }
+        .hm-row b {
+          font-size: 28px;
+          font-weight: 600;
+        }
+        .hm-row span {
+          color: #6d6475;
+          font-size: 26px;
+        }
+
+        #rc-hero {
+          position: absolute;
+          left: 168px;
+          top: 80px;
+          width: 1000px;
+          height: 570px;
+          border-radius: 26px;
+          background: #493c55;
+          color: #ffffff;
+          text-align: center;
+        }
+        #rc-state {
+          position: absolute;
+          left: 380px;
+          top: 50px;
+          width: 240px;
+          height: 54px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 14px;
+          border-radius: 99px;
+          background: rgba(255, 255, 255, 0.1);
+          font-size: 28px;
+          font-weight: 600;
+        }
+        #rc-state i {
+          width: 16px;
+          height: 16px;
+          border-radius: 50%;
+          background: #e5484d;
+        }
+        #rc-timer {
+          position: absolute;
+          left: 0;
+          right: 0;
+          top: 140px;
+          font-size: 156px;
+          font-weight: 300;
+          letter-spacing: -0.03em;
+          line-height: 1;
+          font-variant-numeric: tabular-nums;
+        }
+        #rc-session {
+          position: absolute;
+          left: 0;
+          right: 0;
+          top: 316px;
+          color: #d6cddd;
+          font-size: 28px;
+        }
+        #rc-wave {
+          position: absolute;
+          left: 80px;
+          right: 80px;
+          top: 390px;
+          height: 130px;
+        }
+        .rc-bar {
+          position: absolute;
+          top: 0;
+          width: 10px;
+          height: 130px;
+          border-radius: 5px;
+          background: rgba(255, 255, 255, 0.85);
+        }
+        .rc-btn {
+          position: absolute;
+          top: 680px;
+          width: 490px;
+          height: 96px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 14px;
+          border: 2px solid #d3cad6;
+          border-radius: 18px;
+          background: #ffffff;
+          font-size: 30px;
+          font-weight: 600;
+        }
+        #rc-pause {
+          left: 168px;
+        }
+        #rc-stop {
+          left: 678px;
+          border-color: #d92d20;
+          background: #d92d20;
+          color: #ffffff;
+        }
+        #rc-stop b {
+          width: 26px;
+          height: 26px;
+          border-radius: 6px;
+          background: #ffffff;
+        }
+        #rc-note {
+          position: absolute;
+          left: 0;
+          right: 0;
+          top: 810px;
+          color: #6d6475;
+          font-size: 28px;
+          text-align: center;
+        }
+
+        #pr-total {
+          position: absolute;
+          left: 90px;
+          top: 210px;
+          display: flex;
+          align-items: baseline;
+          gap: 24px;
+        }
+        #pr-pct {
+          font-size: 96px;
+          font-weight: 600;
+          letter-spacing: -0.03em;
+          line-height: 1;
+          font-variant-numeric: tabular-nums;
+        }
+        #pr-eta {
+          color: #6d6475;
+          font-size: 28px;
+        }
+        #pr-steps {
+          position: absolute;
+          left: 90px;
+          top: 340px;
+          width: 1100px;
+          border: 2px solid #e4dee5;
+          border-radius: 22px;
+          background: #ffffff;
+        }
+        .step {
+          display: flex;
+          align-items: center;
+          gap: 24px;
+          height: 82px;
+          padding: 0 30px;
+          color: #6d6475;
+          font-size: 28px;
+          font-weight: 500;
+        }
+        .step + .step {
+          border-top: 2px solid #e4dee5;
+        }
+        .step-icon {
+          position: relative;
+          flex: none;
+          width: 40px;
+          height: 40px;
+          border: 3px solid #d3cad6;
+          border-radius: 50%;
+        }
+        .step-fill {
+          position: absolute;
+          inset: -3px;
+          border-radius: 50%;
+          background: #493c55;
+        }
+        .step-fill svg {
+          position: absolute;
+          left: 8px;
+          top: 8px;
+          width: 24px;
+          height: 24px;
+          fill: none;
+          stroke: #ffffff;
+          stroke-width: 2.6;
+          stroke-linecap: round;
+          stroke-linejoin: round;
+        }
+        #pr-bar {
+          position: absolute;
+          left: 90px;
+          top: 790px;
+          width: 1100px;
+          height: 14px;
+          border-radius: 99px;
+          background: #e7dfe8;
+          overflow: hidden;
+        }
+        #pr-bar i {
+          position: absolute;
+          inset: 0;
+          border-radius: 99px;
+          background: #493c55;
+          transform-origin: 0 50%;
+        }
+
+        #dn-badge {
+          position: absolute;
+          left: 90px;
+          top: 62px;
+          width: 64px;
+          height: 64px;
+          border-radius: 50%;
+          background: #493c55;
+        }
+        #dn-badge svg {
+          position: absolute;
+          left: 15px;
+          top: 15px;
+          width: 34px;
+          height: 34px;
+          fill: none;
+          stroke: #ffffff;
+          stroke-width: 2.4;
+          stroke-linecap: round;
+          stroke-linejoin: round;
+        }
+        #dn-h1 {
+          left: 176px;
+        }
+        #dn-files {
+          position: absolute;
+          left: 90px;
+          top: 206px;
+          display: flex;
+          gap: 16px;
+        }
+        .file {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          height: 56px;
+          padding: 0 22px 0 18px;
+          border: 2px solid #e4dee5;
+          border-radius: 14px;
+          background: #ffffff;
+          font-size: 28px;
+          font-weight: 500;
+        }
+        .file .icon {
+          color: #6d6475;
+        }
+        #dn-ctitle {
+          top: 314px;
+        }
+        #dn-voices {
+          position: absolute;
+          left: 90px;
+          top: 360px;
+          width: 1100px;
+          border: 2px solid #e4dee5;
+          border-radius: 22px;
+          background: #ffffff;
+        }
+        .voice {
+          display: flex;
+          gap: 26px;
+          padding: 24px 32px;
+        }
+        .voice + .voice {
+          border-top: 2px solid #e4dee5;
+        }
+        .voice > i {
+          width: 7px;
+          border-radius: 4px;
+        }
+        .voice b {
+          display: block;
+          font-size: 30px;
+          font-weight: 600;
+        }
+        .voice p {
+          margin-top: 4px;
+          color: #6d6475;
+          font-size: 30px;
+          font-style: italic;
+        }
+        .act {
+          position: absolute;
+          top: 650px;
+          height: 76px;
+          display: flex;
+          align-items: center;
+          gap: 14px;
+          padding: 0 30px;
+          border: 2px solid #d3cad6;
+          border-radius: 16px;
+          background: #ffffff;
+          font-size: 28px;
+          font-weight: 600;
+        }
+        #dn-swap {
+          left: 90px;
+        }
+        #dn-view {
+          right: 132px;
+          border-color: #493c55;
+          background: #493c55;
+          color: #ffffff;
+        }
+        #cursor {
+          position: absolute;
+          left: 0;
+          top: 0;
+          width: 42px;
+          height: 58px;
+        }
+
+        #tr {
+          position: absolute;
+          left: 1920px;
+          top: 0;
+          width: 1920px;
+          height: 1080px;
+        }
+        #tr-file {
+          position: absolute;
+          left: 120px;
+          top: 178px;
+        }
+        #tr-card {
+          position: absolute;
+          left: 120px;
+          top: 262px;
+          width: 1260px;
+          padding: 8px 0;
+          border: 1px solid rgba(38, 33, 44, 0.1);
+          border-radius: 24px;
+          background: #ffffff;
+          box-shadow: 0 24px 60px rgba(38, 33, 44, 0.1);
+        }
+        .turn {
+          display: grid;
+          grid-template-columns: 150px minmax(0, 1fr);
+          align-content: center;
+          gap: 2px 0;
+          padding: 0 44px 0 40px;
+        }
+        #r1,
+        #r4,
+        #r5 {
+          height: 121px;
+        }
+        #r2 {
+          height: 70px;
+        }
+        #r3 {
+          height: 170px;
+        }
+        .turn time {
+          grid-row: 1;
+          padding-top: 4px;
+          color: #6d6475;
+          font-size: 28px;
+          font-variant-numeric: tabular-nums;
+        }
+        .turn b {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          font-size: 28px;
+          font-weight: 600;
+        }
+        .turn b::before {
+          content: "";
+          width: 14px;
+          height: 14px;
+          border-radius: 50%;
+          background: var(--c);
+        }
+        .turn p {
+          grid-column: 2;
+          font-size: 34px;
+          line-height: 49px;
+        }
+        #r2 p {
+          grid-row: 1;
+          color: #6d6475;
+          font-size: 30px;
+          font-style: italic;
+        }
+        .t {
+          display: inline-block;
+          margin-right: 0.26em;
+        }
+        .pause {
+          color: #6d6475;
+          font-size: 30px;
+          font-style: italic;
+        }
+        .doubt {
+          text-decoration: underline dotted transparent 3px;
+          text-underline-offset: 8px;
+        }
+        .q {
+          font-weight: 600;
+        }
+        .said {
+          font-style: italic;
+          font-weight: 600;
+          color: #96600d;
+        }
+        .note {
+          position: absolute;
+          left: 1452px;
+          font-family: "EB Garamond", serif;
+          font-size: 42px;
+          font-weight: 500;
+          line-height: 50px;
+          white-space: nowrap;
+        }
+        .note::before {
+          content: "";
+          position: absolute;
+          left: -52px;
+          top: 26px;
+          width: 36px;
+          height: 2px;
+          background: currentColor;
+        }
+        #n1 {
+          top: 310px;
+          color: #493c55;
+        }
+        #n2 {
+          top: 405px;
+          color: #493c55;
+        }
+        #n3 {
+          top: 525px;
+          color: #96600d;
+        }
+        #n4 {
+          top: 792px;
+          color: #96600d;
+        }
+
+        .line {
+          position: absolute;
+          left: 0;
+          right: 0;
+          font-family: "EB Garamond", serif;
+          font-size: 84px;
+          font-weight: 500;
+          letter-spacing: -0.012em;
+          line-height: 96px;
+          text-align: center;
+        }
+        .line span {
+          display: inline-block;
+          margin: 0 0.115em;
+        }
+        #l-a {
+          top: 420px;
+        }
+        #l-b {
+          top: 528px;
+        }
+        #l-priv {
+          top: 440px;
+        }
+        #l-priv-sub,
+        #end-sub {
+          position: absolute;
+          left: 0;
+          right: 0;
+          color: #6d6475;
+          font-size: 30px;
+          font-weight: 500;
+          line-height: 40px;
+          text-align: center;
+        }
+        #l-priv-sub {
+          top: 556px;
+        }
+        #end-logo {
+          position: absolute;
+          left: 690px;
+          top: 432px;
+          width: 540px;
+          height: 144px;
+          fill: #493c55;
+        }
+        #end-sub {
+          top: 616px;
+        }
+      </style>
+
+      <div id="toma" data-composition-id="toma" data-width="1920" data-height="1080">
+        <div id="stage" class="clip" data-start="0" data-duration="43" data-track-index="1" data-layout-allow-overflow data-layout-allow-overlap>
+          <svg width="0" height="0" style="position: absolute">
+            <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7" /></symbol>
+            <symbol id="i-list" viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="16" rx="2.5" /><path d="M7.5 9h9M7.5 12.5h9M7.5 16h5" /></symbol>
+            <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1" /><circle cx="15" cy="6" r="2" /><circle cx="9" cy="12" r="2" /><circle cx="17" cy="18" r="2" /></symbol>
+            <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" /></symbol>
+            <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 5.5v13M15 5.5v13" /></symbol>
+            <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5.5l10-2V16" /><circle cx="6.5" cy="18" r="2.5" /><circle cx="16.5" cy="16" r="2.5" /></symbol>
+            <symbol id="i-file" viewBox="0 0 24 24"><path d="M6.5 3h7l4 4v13.5h-11z" /><path d="M13.5 3v4h4" /></symbol>
+            <symbol id="i-swap" viewBox="0 0 24 24"><path d="M7 4 3.5 7.5 7 11M3.5 7.5H17M17 13l3.5 3.5L17 20M20.5 16.5H7" /></symbol>
+            <symbol id="logo" viewBox="0 0 960 256"><g transform="translate(0 16) scale(.78)"><path d="M40 48 H108 V116 H72 C72 145 83 164 108 180 V212 C61 193 40 164 40 116 Z" /><g transform="translate(256 256) scale(-1 -1)"><path d="M40 48 H108 V116 H72 C72 145 83 164 108 180 V212 C61 193 40 164 40 116 Z" /></g></g><g transform="translate(226 53) scale(1.65)"><path d="M59 15 C52 5 42 0 29 0 C10 0 0 16 0 38 C0 60 10 76 29 76 C42 76 53 70 60 60 L52 53 C46 62 39 65 30 65 C17 65 11 55 11 38 C11 21 17 11 30 11 C39 11 46 15 51 22 Z" fill-rule="evenodd" /><g transform="translate(72 0)"><path d="M0 49 a23 28 0 1 0 46 0 a23 28 0 1 0 -46 0 Z M10 49 a13 18 0 1 0 26 0 a13 18 0 1 0 -26 0 Z" fill-rule="evenodd" /></g><path d="M130 0 H140 V60 Q140 66 146 66 H149 V76 H145 Q130 76 130 60 Z" fill-rule="evenodd" /><path d="M161 0 H171 V60 Q171 66 177 66 H180 V76 H176 Q161 76 161 60 Z" fill-rule="evenodd" /><g transform="translate(192 0)"><path d="M0 49 a23 28 0 1 0 46 0 a23 28 0 1 0 -46 0 Z M10 49 a13 18 0 1 0 26 0 a13 18 0 1 0 -26 0 Z" fill-rule="evenodd" /></g><g transform="translate(250 0)"><path d="M0 49 a23 28 0 1 0 46 0 a23 28 0 1 0 -46 0 Z M10 49 a13 18 0 1 0 26 0 a13 18 0 1 0 -26 0 Z" fill-rule="evenodd" /><rect x="36" y="23" width="10" height="73" /></g><path d="M308 23 H318 V54 Q318 67 331 67 Q344 67 344 54 V23 H354 V76 H345 V69 Q339 78 329 78 Q308 78 308 55 Z" fill-rule="evenodd" /><rect x="366" y="23" width="10" height="53" /><rect x="366" y="3" width="10" height="10" rx="3" /><g transform="translate(390 0)"><path d="M0 49 a23 28 0 1 0 46 0 a23 28 0 1 0 -46 0 Z M10 49 a13 18 0 1 0 26 0 a13 18 0 1 0 -26 0 Z" fill-rule="evenodd" /><rect x="36" y="23" width="10" height="53" /></g></g></symbol>
+          </svg>
+
+          <div id="world">
+            <div id="win">
+              <div id="side">
+                <svg id="brand" aria-label="Colloquia"><use href="#logo" /></svg>
+                <div class="nav on"><svg class="icon"><use href="#i-mic" /></svg>Grabar</div>
+                <div class="nav"><svg class="icon"><use href="#i-list" /></svg>Reuniones</div>
+                <div class="nav"><svg class="icon"><use href="#i-sliders" /></svg>Ajustes</div>
+                <div id="foot">
+                  <div class="status" id="st-idle"><i style="background: #b9b0bf"></i>Listo para grabar</div>
+                  <div class="status" id="st-rec"><i style="background: #e5484d"></i>Grabando</div>
+                  <div class="status" id="st-proc"><i style="background: #f5a524"></i>Procesando</div>
+                  <div class="status" id="st-ok"><i style="background: #2fb36d"></i>Listo</div>
+                </div>
+              </div>
+              <div id="main">
+                <div class="view" id="v-home">
+                  <div class="h1">Hola</div>
+                  <div id="hm-hero">
+                    <h2>Graba la reunión. <i>Colloquia</i> la transcribe.</h2>
+                    <p>Audio y transcripción literal, con quién habla en cada momento. Todo se procesa en este equipo.</p>
+                    <div id="hm-field">Nombre de la reunión o del cliente (opcional)</div>
+                    <div id="hm-rec"><i></i>Grabar</div>
+                  </div>
+                  <div class="ctitle" id="hm-ctitle">Antes de empezar</div>
+                  <div id="hm-card">
+                    <div class="hm-row"><b>Micrófono</b><span>Micrófono del portátil</span></div>
+                    <div class="hm-row"><b>Carpeta de destino</b><span>Documentos › Colloquia</span></div>
+                  </div>
+                </div>
+
+                <div class="view" id="v-rec">
+                  <div id="rc-hero">
+                    <div id="rc-state"><i></i>Grabando</div>
+                    <div id="rc-timer">00:00:00</div>
+                    <div id="rc-session">Reunión 14 · ejemplo</div>
+                    <div id="rc-wave"></div>
+                  </div>
+                  <div class="rc-btn" id="rc-pause"><svg class="icon"><use href="#i-pause" /></svg>Pausar</div>
+                  <div class="rc-btn" id="rc-stop"><b></b>Detener</div>
+                  <div id="rc-note">El audio se guarda en disco continuamente.</div>
+                </div>
+
+                <div class="view" id="v-proc">
+                  <div class="h1">Procesando la reunión</div>
+                  <div class="lead">Todo se procesa en este equipo.</div>
+                  <div id="pr-total"><span id="pr-pct">0 %</span><span id="pr-eta">Unos minutos</span></div>
+                  <div id="pr-steps">
+                    <div class="step"><div class="step-icon"><div class="step-fill"><svg><use href="#i-check" /></svg></div></div><span>Preparando la transcripción</span></div>
+                    <div class="step"><div class="step-icon"><div class="step-fill"><svg><use href="#i-check" /></svg></div></div><span>Guardando MP3</span></div>
+                    <div class="step"><div class="step-icon"><div class="step-fill"><svg><use href="#i-check" /></svg></div></div><span>Transcribiendo</span></div>
+                    <div class="step"><div class="step-icon"><div class="step-fill"><svg><use href="#i-check" /></svg></div></div><span>Identificando voces</span></div>
+                    <div class="step"><div class="step-icon"><div class="step-fill"><svg><use href="#i-check" /></svg></div></div><span>Generando texto</span></div>
+                  </div>
+                  <div id="pr-bar"><i></i></div>
+                </div>
+
+                <div class="view" id="v-done">
+                  <div id="dn-badge"><svg><use href="#i-check" /></svg></div>
+                  <div class="h1" id="dn-h1">Reunión guardada</div>
+                  <div class="lead" style="top: 150px">Reunión 14 · 00:52:14 · 186 intervenciones</div>
+                  <div id="dn-files">
+                    <div class="file"><svg class="icon"><use href="#i-music" /></svg>sesion.mp3</div>
+                    <div class="file"><svg class="icon"><use href="#i-file" /></svg>transcripcion.txt</div>
+                  </div>
+                  <div class="ctitle" id="dn-ctitle">¿Están bien asignadas las voces?</div>
+                  <div id="dn-voices">
+                    <div class="voice"><i style="background: #493c55"></i><div><b>Profesional</b><p>«¿Para cuándo queréis el lanzamiento?»</p></div></div>
+                    <div class="voice"><i style="background: #d39233"></i><div><b>Cliente</b><p>«Queremos lanzarlo antes de marzo.»</p></div></div>
+                  </div>
+                  <div class="act" id="dn-swap"><svg class="icon"><use href="#i-swap" /></svg>Intercambiar voces</div>
+                  <div class="act" id="dn-view"><svg class="icon"><use href="#i-file" /></svg>Ver transcripción</div>
+                </div>
+              </div>
+            </div>
+
+            <div id="tr">
+              <div class="file" id="tr-file"><svg class="icon"><use href="#i-file" /></svg>transcripcion.txt</div>
+              <div id="tr-card">
+                <div class="turn" id="r1" style="--c: #493c55"><time class="hd">00:00:00</time><b class="hd">Profesional</b><p><span class="t">¿Para</span><span class="t">cuándo</span><span class="t">queréis</span><span class="t">el</span><span class="t">lanzamiento?</span></p></div>
+                <div class="turn" id="r2"><time class="hd">00:00:03</time><p class="hd">(silencio 1,7 s)</p></div>
+                <div class="turn" id="r3" style="--c: #d39233"><time class="hd">00:00:05</time><b class="hd">Cliente</b><p><span class="t">Eh...</span><span class="t pause">(pausa 1,6 s)</span><span class="t">queremos...</span><span class="t">queremos</span><span class="t">lanzar</span><span class="t">el...</span><span class="t">el</span><span class="t">Ivora...</span><span class="t"><span class="doubt">mmm</span><span class="q">[?]</span>...</span><span class="t pause">(pausa 2,2 s)</span><span class="t">antes</span><span class="t">de</span><span class="t">marzo.</span></p></div>
+                <div class="turn" id="r4" style="--c: #493c55"><time class="hd">00:00:14</time><b class="hd">Profesional</b><p><span class="t">¿Y</span><span class="t">qué</span><span class="t">presupuesto</span><span class="t">tenéis?</span></p></div>
+                <div class="turn" id="r5" style="--c: #d39233"><time class="hd">00:00:16</time><b class="hd">Cliente</b><p><span class="t">Unos</span><span class="t">veinte</span><span class="t said">⟨vente⟩</span><span class="t">mil</span><span class="t">euros.</span></p></div>
+              </div>
+              <div class="note" id="n1">Dos voces separadas</div>
+              <div class="note" id="n2">Silencios medidos</div>
+              <div class="note" id="n3">Palabras dudosas</div>
+              <div class="note" id="n4">Lo que se oye</div>
+            </div>
+
+            <svg id="cursor" viewBox="0 0 26 36">
+              <path d="M2 2 L2 29 L9 22.5 L13.5 33 L18 31 L13.6 20.8 L23 20.8 Z" fill="#26212c" stroke="#ffffff" stroke-width="2" stroke-linejoin="round" />
+            </svg>
+          </div>
+
+          <div class="line" id="l-a"><span>Tú</span><span>atiendes</span><span>a</span><span>tu</span><span>cliente.</span></div>
+          <div class="line" id="l-b"><span>Colloquia</span><span>toma</span><span>las</span><span>notas.</span></div>
+          <div class="line" id="l-priv"><span>Nada</span><span>sale</span><span>de</span><span>tu</span><span>ordenador.</span></div>
+          <div id="l-priv-sub">Sin nube. Sin telemetría. Funciona sin internet.</div>
+          <svg id="end-logo" aria-label="Colloquia"><use href="#logo" /></svg>
+          <div id="end-sub">Sin cuenta ni suscripción</div>
+        </div>
+      </div>
+
+      <script>
+        window.__timelines = window.__timelines || {};
+        (() => {
+          const tl = gsap.timeline({ paused: true });
+          const X1 = 1920;
+
+          const camAt = (cx, cy, s) => ({ x: 960 - cx * s, y: 540 - cy * s, scale: s });
+          const cam = (t, cx, cy, s, duration, ease = "power2.inOut") => tl.to("#world", { ...camAt(cx, cy, s), duration, ease }, t);
+
+          const wave = document.getElementById("rc-wave");
+          const N = 48;
+          for (let i = 0; i < N; i++) {
+            const b = document.createElement("div");
+            b.className = "rc-bar";
+            b.style.left = i * (830 / (N - 1)) + "px";
+            wave.appendChild(b);
+          }
+          const bars = wave.querySelectorAll(".rc-bar");
+          const noise = (i, k) => {
+            const s = Math.sin(i * 12.9898 + k * 78.233) * 43758.5453;
+            return s - Math.floor(s);
+          };
+          const pad = (n) => String(n).padStart(2, "0");
+          const clock = (s) => `${pad(Math.floor(s / 3600))}:${pad(Math.floor((s % 3600) / 60))}:${pad(Math.floor(s % 60))}`;
+
+          const wordsIn = (sel, t) => tl.fromTo(sel + " span", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out", stagger: 0.07 }, t);
+          const swap = (from, to, t) => {
+            tl.to(from, { opacity: 0, y: -16, duration: 0.3, ease: "power1.in" }, t);
+            tl.fromTo(to, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out", immediateRender: false }, t + 0.25);
+          };
+          const status = (from, to, t) => {
+            tl.to(from, { opacity: 0, duration: 0.15 }, t);
+            tl.to(to, { opacity: 1, duration: 0.2 }, t + 0.15);
+          };
+          const click = (sel, t) => {
+            tl.to(sel, { scale: 0.97, duration: 0.08, ease: "power1.in" }, t);
+            tl.to("#cursor", { scale: 0.88, transformOrigin: "0 0", duration: 0.08 }, t);
+            tl.to(sel, { scale: 1, duration: 0.25, ease: "power2.out" }, t + 0.09);
+            tl.to("#cursor", { scale: 1, duration: 0.15 }, t + 0.09);
+          };
+          const show = (targets, t, duration = 0.3) => tl.to(targets, { opacity: 1, duration, ease: "power1.out" }, t);
+          const head = (row, t) => show(row + " .hd", t, 0.35);
+          const type = (row, times) => {
+            document.querySelectorAll(row + " .t").forEach((w, i) => show(w, times[i], 0.1));
+          };
+          const every = (start, step, n) => Array.from({ length: n }, (_, i) => start + i * step);
+          const note = (sel, t) => tl.fromTo(sel, { opacity: 0, x: 36 }, { opacity: 1, x: 0, duration: 0.7, ease: "power3.out" }, t);
+
+          gsap.set("#world", camAt(960, -540, 1));
+          gsap.set(["#v-rec", "#v-proc", "#v-done", "#st-rec", "#st-proc", "#st-ok", ".step-fill", ".hd", ".t", ".note", "#l-priv-sub", "#end-logo", "#end-sub"], { opacity: 0 });
+          gsap.set(bars, { scaleY: 0.08 });
+          gsap.set("#pr-bar i", { scaleX: 0 });
+          gsap.set("#cursor", { x: 1780, y: 1070 });
+
+          wordsIn("#l-b", 1.5);
+          tl.to(["#l-a", "#l-b"], { opacity: 0, duration: 0.5, ease: "power1.in" }, 4.4);
+          cam(4.5, 960, 540, 1, 1.5);
+
+          tl.to("#cursor", { x: 1520, y: 548, duration: 1.0, ease: "power2.inOut" }, 5.8);
+          click("#hm-rec", 6.9);
+          swap("#v-home", "#v-rec", 7.0);
+          status("#st-idle", "#st-rec", 7.0);
+
+          const steps = 40;
+          for (let k = 0; k < steps; k++) {
+            bars.forEach((b, i) => {
+              const centre = 1 - Math.abs(i - (N - 1) / 2) / N;
+              tl.to(b, { scaleY: 0.08 + 0.92 * centre * (0.15 + 0.85 * noise(i, k)), duration: 0.12, ease: "sine.inOut" }, 7.1 + k * 0.12);
+            });
+          }
+          tl.to(bars, { scaleY: 0.08, duration: 0.2, ease: "power2.out" }, 11.9);
+
+          const timerEl = document.getElementById("rc-timer");
+          const clockState = { s: 0 };
+          tl.to(clockState, { s: 3134, duration: 4.4, ease: "power2.in", onUpdate: () => (timerEl.textContent = clock(clockState.s)) }, 7.3);
+
+          cam(7.6, 1118, 505, 1.18, 1.8);
+          tl.to("#cursor", { x: 1372, y: 818, duration: 0.9, ease: "power2.inOut" }, 10.6);
+          click("#rc-stop", 11.8);
+
+          swap("#v-rec", "#v-proc", 11.95);
+          status("#st-rec", "#st-proc", 11.95);
+          cam(12.0, 1118, 500, 1.12, 1.5);
+          tl.to("#cursor", { x: 1600, y: 930, duration: 0.9, ease: "power2.inOut" }, 12.3);
+
+          const pctEl = document.getElementById("pr-pct");
+          const pct = { v: 0 };
+          tl.to(pct, { v: 100, duration: 3.5, ease: "power1.inOut", onUpdate: () => (pctEl.textContent = Math.round(pct.v) + " %") }, 12.5);
+          tl.to("#pr-bar i", { scaleX: 1, duration: 3.5, ease: "power1.inOut" }, 12.5);
+          document.querySelectorAll(".step").forEach((s, i) => {
+            const at = 12.9 + i * 0.65;
+            tl.to(s, { color: "#26212c", duration: 0.15 }, at - 0.3);
+            tl.fromTo(s.querySelector(".step-fill"), { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(1.6)" }, at);
+          });
+
+          swap("#v-proc", "#v-done", 16.3);
+          status("#st-proc", "#st-ok", 16.3);
+          tl.to("#cursor", { x: 1500, y: 778, duration: 0.9, ease: "power2.inOut" }, 17.1);
+          click("#dn-view", 18.2);
+          tl.to("#cursor", { opacity: 0, duration: 0.3 }, 18.5);
+
+          cam(18.5, X1 + 960, 540, 1, 1.7);
+          show("#tr-file", 19.4, 0.4);
+
+          head("#r1", 20.3);
+          type("#r1", every(20.6, 0.13, 5));
+          note("#n1", 21.6);
+
+          head("#r2", 22.5);
+          note("#n2", 23.0);
+
+          head("#r3", 23.9);
+          type("#r3", [24.2, 24.8, 25.3, 25.6, 25.75, 25.9, 26.3, 26.5, 27.1, 27.6, 28.0, 28.12, 28.24]);
+          cam(23.6, X1 + 950, 556, 1.08, 5.4, "sine.inOut");
+          tl.to(".doubt", { textDecorationColor: "#b8720a", duration: 0.3, ease: "power1.out" }, 28.8);
+          tl.to(".q", { color: "#96600d", duration: 0.3, ease: "power1.out" }, 28.8);
+          note("#n3", 29.2);
+
+          cam(30.2, X1 + 960, 540, 1, 1.4);
+          head("#r4", 31.2);
+          type("#r4", every(31.45, 0.11, 4));
+          head("#r5", 32.1);
+          type("#r5", every(32.35, 0.13, 5));
+          note("#n4", 33.3);
+
+          tl.to("#world", { y: 1120, duration: 1.4, ease: "power2.inOut" }, 34.8);
+
+          wordsIn("#l-priv", 35.9);
+          tl.to("#l-priv-sub", { opacity: 1, duration: 0.6, ease: "power1.out" }, 36.6);
+          tl.to(["#l-priv", "#l-priv-sub"], { opacity: 0, duration: 0.6, ease: "power1.in" }, 38.8);
+
+          tl.fromTo("#end-logo", { opacity: 0, scale: 0.97 }, { opacity: 1, scale: 1, duration: 0.9, ease: "power2.out" }, 39.5);
+          tl.to("#end-sub", { opacity: 1, duration: 0.6, ease: "sine.out" }, 40.2);
+
+          window.__timelines["toma"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

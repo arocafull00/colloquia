@@ -21,7 +21,7 @@ from recorder import PCM, Recorder, input_devices, read_meta
 HERE = os.path.dirname(os.path.abspath(__file__))
 DEFAULT_MIC = "Predeterminado del sistema"
 APPEARANCE = {"Según el sistema": "system", "Claro": "light", "Oscuro": "dark"}
-DEFAULT_ROLES = ("Psicólogo", "Paciente")
+DEFAULT_ROLES = ("Profesional", "Cliente")
 SILENCE_LEVEL = 0.003
 SILENCE_SECONDS = 30
 SLOW_LAG = 300
@@ -397,7 +397,7 @@ class Api:
                     self._set_banner("")
                 except Exception as e:
                     traceback.print_exc()
-                    self._set_banner(f"No se pudieron descargar los modelos ({e}). Se reintentará al procesar la sesión.")
+                    self._set_banner(f"No se pudieron descargar los modelos ({e}). Se reintentará al procesar la reunión.")
                     return
             if models.needs_cuda():
                 try:
@@ -456,7 +456,7 @@ class Api:
                 self._show("done")
                 if meta.get("device") == "CPU" and meta.get("lag", 0) > SLOW_LAG and cfg["model"] not in ("auto", "parakeet-v3"):
                     self._alert(
-                        "Este equipo transcribe más despacio de lo que se habla, así que parte de la sesión se ha "
+                        "Este equipo transcribe más despacio de lo que se habla, así que parte de la reunión se ha "
                         "transcrito al terminar. Para que esté lista antes, elige el modelo Automático o Rápido en "
                         "Ajustes: en equipos sin gráfica es varias veces más rápido."
                     )

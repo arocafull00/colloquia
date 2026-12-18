@@ -40,7 +40,7 @@ class KeepAwake:
             self.proc = subprocess.Popen(["caffeinate", "-i", "-w", str(os.getpid())])
         elif shutil.which("systemd-inhibit"):
             self.proc = subprocess.Popen(
-                ["systemd-inhibit", "--what=sleep:idle", "--who=Colloquia", "--why=Grabando sesión", "sleep", "infinity"]
+                ["systemd-inhibit", "--what=sleep:idle", "--who=Colloquia", "--why=Grabando reunión", "sleep", "infinity"]
             )
 
     def stop(self):

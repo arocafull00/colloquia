@@ -5,24 +5,24 @@
   </picture>
 </h1>
 
-Grabación y transcripción **local** de sesiones largas (una hora o más) entre psicólogo y paciente.
+Grabación y transcripción **local** de reuniones con clientes, también largas (una hora o más): consultoría, asesoría, ventas, coaching, entrevistas o cualquier conversación entre dos personas que quieras tener por escrito.
 
-Pulsas **Grabar**, haces la sesión y pulsas **Detener**. Colloquia guarda en la carpeta que elijas:
+Pulsas **Grabar**, haces la reunión y pulsas **Detener**. Colloquia guarda en la carpeta que elijas:
 
 - `sesion.mp3`: la grabación completa (64 kbps mono, unos 30 MB por hora).
-- `transcripcion.txt`: la transcripción **literal**, con marcas de tiempo, separando las dos voces (Psicólogo/Paciente) y marcando silencios, pausas y palabras dudosas.
+- `transcripcion.txt`: la transcripción **literal**, con marcas de tiempo, separando las dos voces (Profesional/Cliente) y marcando silencios, pausas y palabras dudosas.
 
 Nada sale del ordenador: no usa servicios en la nube ni telemetría. Los modelos se descargan una sola vez y después funciona sin conexión.
 
 ## Transcripción literal
 
-Colloquia está pensada para sesiones en las que importa **cómo** se habla, no solo qué se dice; por ejemplo, con niños que se equivocan al hablar. Por eso:
+Colloquia recoge lo que se dijo tal y como se dijo, sin resumir ni reescribir, para que la transcripción sirva de acta fiel de la reunión. Además, cuando importa **cómo** se habla (dudas, titubeos, palabras mal pronunciadas):
 
-- Conserva las muletillas (*eh*, *mmm*), las repeticiones (*yo… yo fui*), los cortes (*Ma… mamá*) y las palabras mal pronunciadas que reconoce (*pakue*, *pelo* por *perro*).
+- Conserva las muletillas (*eh*, *mmm*), las repeticiones (*queremos… queremos*), los cortes (*presu… presupuesto*) y las palabras mal pronunciadas que reconoce (*vente* por *veinte*).
 - Mide los silencios directamente sobre el audio y los marca:
   ```
   [00:00:03] (silencio 1,7 s)
-  [00:00:05] Paciente: Eh... (pausa 1,6 s) yo... yo fui al... al Pacue... mmm[?]... (pausa 2,2 s) con mi mamá.
+  [00:00:05] Cliente: Eh... (pausa 1,6 s) queremos... queremos lanzar el... el Ivora[?]... mmm[?]... (pausa 2,2 s) antes de marzo.
   ```
   - `(pausa X s)`: silencio dentro de una intervención.
   - `(silencio X s)` en su propia línea: silencio entre intervenciones, es decir, el tiempo de respuesta.
@@ -41,7 +41,7 @@ El segundo modelo también se equivoca, sobre todo con habla rápida o con ruido
 
 - Se detectan automáticamente dos voces, también en interrupciones cortas («Sí, siempre, siempre») dentro de la intervención del otro.
 - Para ello, Colloquia saca una huella de voz cada cuarto de segundo (con TitaNet, de NVIDIA), las agrupa en dos voces y ajusta los cambios de turno a los signos de puntuación cercanos.
-- La de quien habla primero se asigna al psicólogo.
+- La de quien habla primero se asigna al profesional.
 - Al terminar, Colloquia muestra una frase de cada voz y un botón **Intercambiar** por si lo asignó al revés.
 - Los nombres de los roles se cambian en Ajustes.
 
@@ -185,38 +185,38 @@ En **Ajustes → Modelo**:
 | **Equilibrado** | Whisper Large v3 Turbo | Equipos con gráfica (NVIDIA, AMD, Intel o Apple Silicon) |
 | **Máxima precisión** | Whisper Large v3 | Equipos con gráfica potente |
 
-Automático usa Equilibrado si hay una gráfica compatible o el equipo es potente (12 GB de RAM y 8 hilos o más), y Rápido en el resto. Además mide la velocidad real durante la grabación: si Turbo no da abasto, descarga el modelo Rápido en segundo plano, cambia a él sin cortar la sesión y lo recuerda para las siguientes.
+Automático usa Equilibrado si hay una gráfica compatible o el equipo es potente (12 GB de RAM y 8 hilos o más), y Rápido en el resto. Además mide la velocidad real durante la grabación: si Turbo no da abasto, descarga el modelo Rápido en segundo plano, cambia a él sin cortar la grabación y lo recuerda para las siguientes.
 
 Para comparar los modelos en un equipo concreto, lee en voz alta [`tools/guion-prueba.md`](tools/guion-prueba.md), guarda la grabación en `tools/audio/` y ejecuta `python tools/bench.py`. Muestra la velocidad, la memoria, los errores y cuántas palabras mal pronunciadas conserva cada modelo.
 
 ## Tiempo de procesado
 
-Colloquia transcribe **mientras grabas**, en fragmentos de 30 a 90 segundos que corta en los silencios, y va guardando también el MP3. Al pulsar **Detener** solo queda el último fragmento y la identificación de las voces, que tarda unos 3–10 minutos por hora de sesión según el equipo. La pantalla de grabación muestra qué porcentaje de la grabación está ya transcrito.
+Colloquia transcribe **mientras grabas**, en fragmentos de 30 a 90 segundos que corta en los silencios, y va guardando también el MP3. Al pulsar **Detener** solo queda el último fragmento y la identificación de las voces, que tarda unos 3–10 minutos por hora de grabación según el equipo. La pantalla de grabación muestra qué porcentaje de la grabación está ya transcrito.
 
-Al **importar un archivo**, Colloquia mantiene los audios de hasta 90 segundos en una pieza. En los más largos busca pausas cerca de cada minuto. Con Parakeet y faster-whisper procesa uno, dos o cuatro fragmentos a la vez según la duración y los recursos disponibles. Con CUDA también comprueba la memoria libre de la gráfica. Con whisper.cpp procesa los fragmentos de uno en uno. Los resultados se guardan en orden con sus tiempos originales y las voces se identifican sobre la sesión completa.
+Al **importar un archivo**, Colloquia mantiene los audios de hasta 90 segundos en una pieza. En los más largos busca pausas cerca de cada minuto. Con Parakeet y faster-whisper procesa uno, dos o cuatro fragmentos a la vez según la duración y los recursos disponibles. Con CUDA también comprueba la memoria libre de la gráfica. Con whisper.cpp procesa los fragmentos de uno en uno. Los resultados se guardan en orden con sus tiempos originales y las voces se identifican sobre la grabación completa.
 
 Al procesar, la pantalla muestra cada etapa (preparación, MP3, transcripción, voces y texto) con su porcentaje, el progreso total y una estimación del tiempo que queda. Si hay que descargar un modelo, también se ve el porcentaje de la descarga.
 
 En un portátil sin gráfica dedicada, el modelo Rápido transcribe mucho más deprisa de lo que se habla, así que al pulsar **Detener** casi todo está listo. Con Turbo o Large v3 en un equipo así, si no da abasto, al terminar transcribe lo que quede pendiente y avisa para que elijas Automático o Rápido.
 
-La transcripción va en un proceso aparte, con prioridad baja para no entorpecer la grabación. Si la app se cierra en mitad de una sesión, al recuperarla aprovecha lo que ya estaba transcrito.
+La transcripción va en un proceso aparte, con prioridad baja para no entorpecer la grabación. Si la app se cierra en mitad de una reunión, al recuperarla aprovecha lo que ya estaba transcrito.
 
 Al terminar, la transcripción y la identificación de voces se hacen en paralelo. El modelo Rápido y el de pronunciación literal se ejecutan siempre en la CPU con sherpa-onnx. Para Whisper, con GPU NVIDIA y el soporte CUDA descargado se usa faster-whisper; con otras GPU (o una NVIDIA sin CUDA) se usa whisper.cpp con Vulkan en Windows y Linux, o Metal en Mac. Si no hay GPU compatible, o whisper.cpp falla, se transcribe con la CPU.
 
 ## Seguridad de la grabación
 
-- El audio se escribe en disco de forma continua. Si el ordenador se apaga o la app se cierra en mitad de una sesión, al volver a abrirla aparecerá «Hay una grabación sin procesar» con un botón para procesarla.
+- El audio se escribe en disco de forma continua. Si el ordenador se apaga o la app se cierra en mitad de una reunión, al volver a abrirla aparecerá «Hay una grabación sin procesar» con un botón para procesarla.
 - Mientras graba o procesa, el equipo no entra en suspensión.
 - Si el micrófono deja de captar sonido durante 30 s, la app avisa.
 
 ## Privacidad
 
-- Las grabaciones de sesiones clínicas son datos de salud. Pide el consentimiento informado del paciente o de sus tutores antes de grabar.
+- Avisa al cliente y pide su consentimiento antes de grabar. Si la reunión trata datos especialmente sensibles (salud, datos financieros), aplica las obligaciones de protección de datos de tu sector.
 - Los archivos se guardan sin cifrar en la carpeta elegida. Usa un disco cifrado (BitLocker, FileVault, LUKS) o una carpeta protegida.
 
 ## Procesar un audio existente
 
-En la aplicación, pulsa **Transcribir archivo de audio** en la pantalla de inicio y elige un archivo, por ejemplo MP3, WAV, M4A o FLAC. Colloquia lo transcribe en este equipo y añade el resultado a **Sesiones**. Al terminar o al abrir la transcripción, pulsa **Descargar TXT** para elegir dónde guardar una copia.
+En la aplicación, pulsa **Transcribir archivo de audio** en la pantalla de inicio y elige un archivo, por ejemplo MP3, WAV, M4A o FLAC. Colloquia lo transcribe en este equipo y añade el resultado a **Reuniones**. Al terminar o al abrir la transcripción, pulsa **Descargar TXT** para elegir dónde guardar una copia.
 
 ### Desde la terminal
 

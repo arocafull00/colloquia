@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Colloquia · presentación</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #e8e1e6;
+      }
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #e8e1e6;
+        font-family: Inter, sans-serif;
+        color: #26212c;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="43" data-width="1920" data-height="1080">
+      <div id="toma" data-composition-id="toma" data-composition-src="compositions/toma.html" data-start="0" data-duration="43" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <audio id="bgm" class="clip" src="assets/bgm/track-lento.wav" data-start="0" data-duration="43" data-media-start="0.1" data-track-index="2" data-volume="0.38" data-fade-in="0.6" data-fade-out="2.6"></audio>
+      <audio id="sfx-01" class="clip" src="assets/sfx/click-soft.mp3" data-start="6.9" data-duration="0.36" data-track-index="3" data-volume="0.6"></audio>
+      <audio id="sfx-02" class="clip" src="assets/sfx/click-soft.mp3" data-start="11.8" data-duration="0.36" data-track-index="3" data-volume="0.6"></audio>
+      <audio id="sfx-03" class="clip" src="assets/sfx/click-soft.mp3" data-start="18.2" data-duration="0.36" data-track-index="3" data-volume="0.6"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

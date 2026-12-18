@@ -89,8 +89,8 @@ begin
   GpuPage := CreateInputOptionPage(wpSelectTasks,
     'Aceleración con tu tarjeta gráfica NVIDIA',
     'Hemos detectado una GPU NVIDIA en este equipo.',
-    'Colloquia puede usarla para transcribir las sesiones mucho más rápido:' + #13#10#13#10 +
-    '  •  Una sesión de una hora se procesa en unos 5–10 minutos, en lugar de 30–60 con el procesador.' + #13#10 +
+    'Colloquia puede usarla para transcribir las reuniones mucho más rápido:' + #13#10#13#10 +
+    '  •  Una reunión de una hora se procesa en unos 5–10 minutos, en lugar de 30–60 con el procesador.' + #13#10 +
     '  •  El ordenador no se queda bloqueado ni se calienta tanto mientras transcribe.' + #13#10 +
     '  •  Puedes usar el modelo más preciso sin esperas largas.' + #13#10#13#10 +
     'Requiere descargar unos 1,3 GB la primera vez que abras Colloquia. Se descarga en segundo plano y, mientras tanto, la aplicación funciona con normalidad.',

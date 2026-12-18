@@ -59,7 +59,7 @@ if sys.platform == "darwin":
         info_plist={
             "CFBundleDisplayName": "Colloquia",
             "CFBundleShortVersionString": VERSION,
-            "NSMicrophoneUsageDescription": "Colloquia usa el micrófono para grabar las sesiones.",
+            "NSMicrophoneUsageDescription": "Colloquia usa el micrófono para grabar las reuniones.",
             "NSHighResolutionCapable": True,
             "LSMinimumSystemVersion": "11.0",
         },

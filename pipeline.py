@@ -825,7 +825,7 @@ def write_txt(session_dir, cfg):
     started = datetime.fromisoformat(meta["started"])
     lines = [
         "Colloquia · Transcripción",
-        f"Sesión: {meta['name'] or '—'}",
+        f"Reunión: {meta['name'] or '—'}",
         f"Fecha: {started.strftime('%d/%m/%Y %H:%M')}",
         f"Duración: {hms(meta['duration'])}",
         f"Modelo: {meta['model']} ({meta['device']})",

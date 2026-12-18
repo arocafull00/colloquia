@@ -37,7 +37,7 @@ DEFAULTS = {
     "device": "",
     "model": "auto",
     "language": "es",
-    "roles": ["Psicólogo", "Paciente"],
+    "roles": ["Profesional", "Cliente"],
     "keep_wav": False,
     "appearance": "system",
     "verbatim": True,

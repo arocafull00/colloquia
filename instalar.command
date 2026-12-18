@@ -60,7 +60,7 @@ cat > "$APP/Contents/Info.plist" <<EOF
     <key>CFBundleExecutable</key><string>Colloquia</string>
     <key>CFBundlePackageType</key><string>APPL</string>
     <key>CFBundleIconFile</key><string>colloquia.icns</string>
-    <key>NSMicrophoneUsageDescription</key><string>Colloquia usa el micrófono para grabar las sesiones.</string>
+    <key>NSMicrophoneUsageDescription</key><string>Colloquia usa el micrófono para grabar las reuniones.</string>
 </dict>
 </plist>
 EOF
